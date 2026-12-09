@@ -1,0 +1,17 @@
+; AI Multilingual Speech Translator - configuration template
+;
+; Installation:
+;   1. Copy this file and rename the copy to:  ebot_config.ini
+;   2. Replace YOUR-API-KEY with your own Google Gemini API key.
+;   3. On cPanel, place ebot_config.ini ONE LEVEL ABOVE public_html if possible
+;      (the application checks the parent folder of the project first).
+;
+; Never share or commit a file that contains a real API key.
+
+[api]
+API_KEY = 'YOUR-API-KEY'
+MODEL = 'gemini-3.8-flash'
+FALLBACK_MODEL = 'gemini-3.1-flash-lite'
+ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models'
+TIMEOUT = 30
+ALLOW_WEB_SETTINGS = false

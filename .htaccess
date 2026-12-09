@@ -1,0 +1,23 @@
+# Disable directory listing
+Options -Indexes
+
+DirectoryIndex index.php
+
+# Protect configuration, logs and docs-internal files
+<FilesMatch "(^\.ht|\.ini$|\.ini\.txt$|\.log$|\.bak$|\.sql$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Basic hardening headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "same-origin"
+    Header always set Permissions-Policy "microphone=(self)"
+</IfModule>
