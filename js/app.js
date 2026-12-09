@@ -150,7 +150,7 @@
             state.voiceFallbackNotified = true;
             U.toast('No voice installed for ' + langName(code) + '. Using the browser default voice.', 5000);
         }
-        setTimeout(function () { synth.speak(utt); }, 50);
+        synth.speak(utt);
     }
 
     function setAutoSpeak(on) {
